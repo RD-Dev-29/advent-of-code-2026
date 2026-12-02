@@ -5,9 +5,9 @@ class AdventDay2:
 
     def __init__(self):
         self.data = [x for x in DayStarter(2).split()]
-        self.pattern = 'roygbv'
-        self.n = len(self.pattern)
-        self.furthest = {self.pattern[-i]: 1 + i for i in range(self.n)}
+        self.key = 'roygbv'
+        self.n = len(self.key)
+        self.furthest = {self.key[-i]: 1 + i for i in range(self.n)}
         self.step_pairs = {}
         self._process_data()
         self.part1 = 0
@@ -16,9 +16,9 @@ class AdventDay2:
     def _process_data(self):
         self.data = 'r' + self.data[0]
         for i in range(self.n):
+            chr_i = self.key[i]
             for j in range(1, self.n + 1):
-                self.step_pairs[
-                    f'{self.pattern[i]}{self.pattern[(i + j) % self.n]}'] = j
+                self.step_pairs[f'{chr_i}{self.key[(i + j) % self.n]}'] = j
 
     def count_jumps(self):
         for i in range(len(self.data) - 1):
