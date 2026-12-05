@@ -40,8 +40,8 @@ class AdventDay5:
             res = int(str(cur_val).replace(old, new))
 
         else:
-            appended = int(button_press[1:-1])
-            res = cur_val * 10 + appended
+            appended = button_press[1:-1]
+            res = int(str(cur_val) + appended)
 
         return cur_val if digit_limit and res >= 10 ** digit_limit else res
 
