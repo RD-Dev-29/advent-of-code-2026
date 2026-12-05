@@ -55,7 +55,7 @@ class AdventDay5:
         """
         n_press_results = set()
 
-        def process_nth_press(results: set, n, val):
+        def process_n_presses(results: set, n, val):
             """recursive approach to say if we've used all n presses,
             we are ready to add the current value to our results set,
             otherwise use all buttons with the current value as the
@@ -64,11 +64,11 @@ class AdventDay5:
                 results.add(val)
                 return
             for button in self.data:
-                process_nth_press(
+                process_n_presses(
                     results, n - 1, self._press_result(val, button)
                 )
 
-        process_nth_press(n_press_results, n, 0)
+        process_n_presses(n_press_results, n, 0)
         self.part1 = sum(n_press_results)
 
     def all_solutions_up_to(self, digits):
