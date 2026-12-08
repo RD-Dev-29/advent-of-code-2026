@@ -117,7 +117,7 @@ class AdventDay6:
                 mapping[k] = (v[1], v[0])
             for __ in range(2):
                 for k, v in mapping.items():
-                    mapping[k] = (v[0], v[-1])
+                    mapping[k] = (v[0], -v[1])
                 for ___ in range(4):
                     for k, v in mapping.items():
                         mapping[k] = (v[1], -v[0])
